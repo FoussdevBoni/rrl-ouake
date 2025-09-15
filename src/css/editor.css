@@ -1,0 +1,197 @@
+/* editor.css */
+
+.editor-container {
+  @apply w-full;
+}
+
+/* Container principal de l'éditeur */
+.custom-quill-editor {
+  @apply rounded-xl border border-gray-600 bg-gray-800 shadow-2xl;
+  transition: all 0.3s ease;
+}
+
+.custom-quill-editor:hover {
+  @apply border-gray-500 shadow-2xl;
+  transform: translateY(-1px);
+}
+
+.custom-quill-editor.ql-focus-within {
+  @apply border-green-500 ring-2 ring-green-500/20;
+}
+
+/* Barre d'outils */
+.custom-quill-editor .ql-toolbar {
+  @apply border-b border-gray-600 bg-gray-750 rounded-t-xl;
+  padding: 12px 16px;
+}
+
+.custom-quill-editor .ql-toolbar .ql-formats {
+  margin-right: 15px;
+}
+
+/* Boutons de la barre d'outils */
+.custom-quill-editor .ql-toolbar button {
+  @apply text-gray-300 hover:text-white hover:bg-gray-600 rounded-md;
+  padding: 6px 8px;
+  margin: 0 2px;
+  transition: all 0.2s ease;
+}
+
+.custom-quill-editor .ql-toolbar button:hover {
+  transform: scale(1.05);
+}
+
+.custom-quill-editor .ql-toolbar button.ql-active {
+  @apply bg-green-600 text-white;
+}
+
+.custom-quill-editor .ql-toolbar .ql-stroke {
+  stroke: currentColor;
+}
+
+.custom-quill-editor .ql-toolbar .ql-fill {
+  fill: currentColor;
+}
+
+/* Sélecteurs */
+.custom-quill-editor .ql-toolbar select {
+  @apply bg-gray-700 text-gray-200 border border-gray-600 rounded-md px-2 py-1;
+}
+
+.custom-quill-editor .ql-toolbar select:hover {
+  @apply border-gray-500;
+}
+
+/* Zone d'édition */
+.custom-quill-editor .ql-container {
+  @apply border-0 bg-gray-800 rounded-b-xl;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.custom-quill-editor .ql-editor {
+  @apply text-gray-100 leading-relaxed;
+  padding: 20px 24px;
+  min-height: 150px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Placeholder */
+.custom-quill-editor .ql-editor.ql-blank::before {
+  @apply text-gray-400 italic;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* Focus sur l'éditeur */
+.custom-quill-editor .ql-editor:focus {
+  @apply outline-none;
+}
+
+/* Styles pour le contenu */
+.custom-quill-editor .ql-editor h1 {
+  @apply text-2xl font-bold text-white mb-4;
+}
+
+.custom-quill-editor .ql-editor h2 {
+  @apply text-xl font-semibold text-white mb-3;
+}
+
+.custom-quill-editor .ql-editor h3 {
+  @apply text-lg font-medium text-white mb-2;
+}
+
+.custom-quill-editor .ql-editor p {
+  @apply mb-3;
+}
+
+.custom-quill-editor .ql-editor ul,
+.custom-quill-editor .ql-editor ol {
+  @apply ml-6 mb-3;
+}
+
+.custom-quill-editor .ql-editor li {
+  @apply mb-1;
+}
+
+.custom-quill-editor .ql-editor a {
+  @apply text-green-400 hover:text-green-300 underline;
+}
+
+.custom-quill-editor .ql-editor blockquote {
+  @apply border-l-4 border-green-500 pl-4 py-2 bg-gray-700/50 italic my-4 rounded-r-lg;
+}
+
+.custom-quill-editor .ql-editor strong {
+  @apply font-semibold text-white;
+}
+
+.custom-quill-editor .ql-editor em {
+  @apply italic;
+}
+
+/* Tooltips */
+.custom-quill-editor .ql-tooltip {
+  @apply bg-gray-700 border border-gray-600 rounded-lg shadow-xl;
+}
+
+.custom-quill-editor .ql-tooltip input {
+  @apply bg-gray-800 text-gray-100 border border-gray-600 rounded px-3 py-2;
+}
+
+.custom-quill-editor .ql-tooltip .ql-action,
+.custom-quill-editor .ql-tooltip .ql-remove {
+  @apply text-green-400 hover:text-green-300;
+}
+
+/* Animations et effets */
+.custom-quill-editor .ql-editor img {
+  @apply rounded-lg shadow-md;
+  transition: transform 0.2s ease;
+}
+
+.custom-quill-editor .ql-editor img:hover {
+  transform: scale(1.02);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .custom-quill-editor .ql-toolbar {
+    padding: 8px 12px;
+  }
+  
+  .custom-quill-editor .ql-toolbar .ql-formats {
+    margin-right: 8px;
+  }
+  
+  .custom-quill-editor .ql-toolbar button {
+    padding: 4px 6px;
+  }
+  
+  .custom-quill-editor .ql-editor {
+    padding: 16px 20px;
+    font-size: 14px;
+  }
+}
+
+/* États désactivé */
+.custom-quill-editor.ql-disabled .ql-toolbar {
+  @apply opacity-50;
+}
+
+.custom-quill-editor.ql-disabled .ql-editor {
+  @apply opacity-75;
+}
+
+/* Scrollbar personnalisée */
+.custom-quill-editor .ql-editor::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-quill-editor .ql-editor::-webkit-scrollbar-track {
+  @apply bg-gray-700 rounded;
+}
+
+.custom-quill-editor .ql-editor::-webkit-scrollbar-thumb {
+  @apply bg-gray-600 rounded hover:bg-gray-500;
+}
